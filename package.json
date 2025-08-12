@@ -1,0 +1,91 @@
+{
+  "name": "vmoptions-config",
+  "displayName": "vmOptions Config",
+  "description": "Esta extensão permite adicionar e configurar facilmente opções de VM (vmOptions) no arquivo launch.json do VS Code. Ideal para desenvolvedores Java que precisam ajustar parâmetros da JVM, como memória heap e outras flags, sem editar manualmente o arquivo de configuração. Com um comando simples, a extensão atualiza o launch.json da sua workspace, tornando a configuração rápida e prática.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Java",
+    "Debuggers",
+    "Language Packs",
+    "Languages",
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vmoptions-config.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vmoptions-config.addOption",
+        "title": "Add VM Option",
+        "icon": "$(add)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vmoptions-config",
+          "title": "VM Options",
+          "icon": "resources/vmOptions-Config.svg"
+        }
+      ]
+    },
+    "views": {
+      "vmoptions-config": [
+        {
+          "id": "vmoptionsView",
+          "name": "VM Options",
+          "contextualTitle": "VM Options"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "vmoptions-config.refresh",
+          "when": "view == vmoptionsView",
+          "group": "navigation"
+        },
+        {
+          "command": "vmoptions-config.addOption",
+          "when": "view == vmoptionsView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3",
+    "ts-loader": "^9.5.2",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
